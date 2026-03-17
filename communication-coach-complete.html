@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Communication Coach</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; }
+        header { text-align: center; }
+        footer { text-align: center; position: fixed; bottom: 10px; width: 100%; }
+        .journal, .vocabulary, .books { margin: 20px 0; }
+        input[type="text"], textarea { width: 100%; margin: 5px 0; padding: 10px; }
+        button { padding: 10px; background-color: #007BFF; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Communication Coach</h1>
+        <p>Your personal assistant for improving communication skills.</p>
+    </header>
+
+    <section class="ai-coach">
+        <h2>AI Coach</h2>
+        <input type="text" id="userInput" placeholder="Ask your coach..." />
+        <button onclick="getResponse()">Ask Coach</button>
+        <p id="aiResponse"></p>
+    </section>
+
+    <section class="vocabulary">
+        <h2>Vocabulary Learning</h2>
+        <input type="text" id="newWord" placeholder="Add a new word..." />
+        <button onclick="addWord()">Add Word</button>
+        <ul id="wordList"></ul>
+    </section>
+
+    <section class="journal">
+        <h2>Your Journal</h2>
+        <textarea id="journalEntry" placeholder="Write your thoughts..."></textarea>
+        <button onclick="saveJournal()">Save Entry</button>
+    </section>
+
+    <section class="books">
+        <h2>Recommended Books</h2>
+        <ul>
+            <li>"Talk Like TED" by Carmine Gallo</li>
+            <li>"Crucial Conversations" by Kerry Patterson</li>
+            <li>"How to Win Friends and Influence People" by Dale Carnegie</li>
+        </ul>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Communication Coach</p>
+    </footer>
+
+    <script>
+        function getResponse() {
+            const userInput = document.getElementById('userInput').value;
+            const aiResponse = document.getElementById('aiResponse');
+            // Simulated AI response for demonstration
+            aiResponse.innerHTML = "AI Coach: " + userInput.split('').reverse().join('');
+        }
+
+        function addWord() {
+            const newWord = document.getElementById('newWord').value;
+            const wordList = document.getElementById('wordList');
+            const li = document.createElement('li');
+            li.textContent = newWord;
+            wordList.appendChild(li);
+            document.getElementById('newWord').value = '';
+            saveWords();
+        }
+
+        function saveWords() {
+            const words = [];
+            document.querySelectorAll('#wordList li').forEach(li => {
+                words.push(li.textContent);
+            });
+            localStorage.setItem('vocabulary', JSON.stringify(words));
+        }
+
+        function saveJournal() {
+            const journalEntry = document.getElementById('journalEntry').value;
+            localStorage.setItem('journal', journalEntry);
+            alert('Journal entry saved!');
+            document.getElementById('journalEntry').value = '';
+        }
+
+        window.onload = () => {
+            const savedWords = JSON.parse(localStorage.getItem('vocabulary')) || [];
+            const wordList = document.getElementById('wordList');
+            savedWords.forEach(word => {
+                const li = document.createElement('li');
+                li.textContent = word;
+                wordList.appendChild(li);
+            });
+
+            const savedJournal = localStorage.getItem('journal') || '';
+            document.getElementById('journalEntry').value = savedJournal;
+        }
+    </script>
+</body>
+</html>
